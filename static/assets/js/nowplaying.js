@@ -1,0 +1,77 @@
+// shows the current track, or the last one with when it was played.
+// reads listenbrainz if a user is set, otherwise last.fm (needs a key from a pro account)
+(() => {
+  const el = document.getElementById('np');
+  if (!el) return;
+  const { lb, user, key } = el.dataset;
+  const state = el.querySelector('.np-state > span'), title = el.querySelector('strong'), artist = el.querySelector('.np-artist'), img = el.querySelector('img');
+  let track, timer, stop = false;
+
+  const get = async url => {
+    const r = await fetch(url), body = await r.json();
+    if (body.error === 33 || body.error === 10) stop = true; // pro required / bad key: don't keep asking
+    if (!r.ok || body.error) throw new Error(body.error || r.status);
+    return body;
+  };
+  const sources = {
+    async listenbrainz() {
+      const base = `https://api.listenbrainz.org/1/user/${encodeURIComponent(lb)}/`;
+      const now = (await get(base + 'playing-now')).payload.listens[0];
+      const l = now || (await get(base + 'listens?count=1')).payload.listens[0];
+      if (!l) return;
+      const m = l.track_metadata, map = m.mbid_mapping || {};
+      return {
+        live: !!now, name: m.track_name, artist: m.artist_name, at: l.listened_at,
+        url: map.recording_mbid && 'https://musicbrainz.org/recording/' + map.recording_mbid,
+        art: map.caa_id && `https://coverartarchive.org/release/${map.caa_release_mbid}/${map.caa_id}-250.jpg`,
+      };
+    },
+    async lastfm() {
+      const q = new URLSearchParams({ method: 'user.getrecenttracks', user, api_key: key, format: 'json', limit: 1 });
+      const t = [(await get('https://ws.audioscrobbler.com/2.0/?' + q)).recenttracks.track].flat()[0];
+      if (!t) return;
+      const art = t.image?.at(-1)?.['#text'];
+      return {
+        live: t['@attr']?.nowplaying === 'true', name: t.name, artist: t.artist['#text'] || t.artist.name, at: t.date?.uts, url: t.url,
+        art: art && !art.includes('2a96cbd8b46e442fc41c2b86b821562f') && art, // that one is last.fm's grey star
+      };
+    },
+  };
+  const load = lb ? sources.listenbrainz : sources.lastfm;
+
+  const ago = d => {
+    const s = (Date.now() - d) / 1000, f = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+    if (s < 60) return 'just now';
+    if (s < 3600) return f.format(-Math.floor(s / 60), 'minute');
+    if (s < 86400) return f.format(-Math.floor(s / 3600), 'hour');
+    return f.format(-Math.floor(s / 86400), 'day');
+  };
+  const render = () => {
+    el.classList.toggle('live', track.live);
+    if (track.live) state.textContent = 'listening right now';
+    else {
+      const d = new Date(track.at * 1000), old = d.toDateString() !== new Date().toDateString();
+      const at = d.toLocaleString('en', { ...(old && { day: 'numeric', month: 'short' }), hour: 'numeric', minute: '2-digit' }).toLowerCase();
+      state.textContent = `last played ${ago(d)} (${at})`;
+    }
+    title.textContent = track.name;
+    artist.textContent = track.artist || '';
+    if (track.url?.startsWith('https://')) el.href = track.url;
+    if (!track.art?.startsWith('https://')) { img.hidden = true; img.removeAttribute('src'); }
+    else if (img.src !== track.art) { img.src = track.art; img.hidden = false; }
+    el.hidden = false;
+    dispatchEvent(new CustomEvent('nowplaying', { detail: track.live }));
+  };
+  img.addEventListener('error', () => { img.hidden = true; });
+
+  const poll = async () => {
+    clearTimeout(timer);
+    if (document.hidden || stop) return;
+    try { track = await load() || track; } catch {}
+    if (track) render(); // on a failed poll this just refreshes "x minutes ago"
+    clearTimeout(timer);
+    if (!stop) timer = setTimeout(poll, 15000);
+  };
+  document.addEventListener('visibilitychange', poll);
+  poll();
+})();

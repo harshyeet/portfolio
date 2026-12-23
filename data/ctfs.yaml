@@ -1,4 +1,6 @@
-# placings from https://ctftime.org/team/444694 ; "of" is the number of teams on the ctftime scoreboard
+# placings from https://ctftime.org/team/444694 and /team/448950 (watchlist).
+# kaspersky and terrier are not on ctftime.
+# "of" is the number of teams on the ctftime scoreboard
 - name: "BackdoorCTF 2026"
   place: 89
   of: 974
@@ -32,8 +34,6 @@
   date: 2026-10-03
   url: https://ctftime.org/event/3465
   note: "finalists only"
-  highlight_note: "finalists"
-  highlight: 4
 - name: "H7CTF 2026 Quals"
   place: 58
   of: 722
@@ -65,3 +65,20 @@
   of: 420
   date: 2026-08-21
   url: https://ctftime.org/event/3370
+- name: "WATCHLIST"
+  place: 8
+  of: 213
+  date: 2026-09-19
+  url: https://ctftime.org/event/3326
+  note: "with Chad Regiment"
+  highlight: 4
+- name: "Terrier Cyber Quest 2026"
+  points: "16k"
+  date: 2026-09-10 # only used for ordering
+  note: "16,000 points in the Territorial Army's national cyber challenge"
+- name: "Kaspersky CTF 2026"
+  place: 124
+  of: 1622
+  date: 2026-08-30
+  note: "10th in india, 56th in apac"
+  hot: true

@@ -113,7 +113,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .live .bars { display: flex }
 .bars b { width: 3px; height: 100%; background: currentColor; transform-origin: bottom; animation: bar .7s ease-in-out infinite alternate }
 .bars b:nth-child(2) { animation-delay: -.4s } .bars b:nth-child(3) { animation-delay: -.2s }
-.np-todo { border: 2px dashed; border-radius: 10px; padding: 10px 14px; font-size: .9375rem; max-width: 480px }
 @keyframes bar { from { transform: scaleY(.25) } } @keyframes spin { to { transform: rotate(1turn) } }
 
 /* ground */
@@ -128,15 +127,18 @@ h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); font-weight: 700; letter-spacing: 
 .podium a > span:last-child { color: var(--muted) }
 .big { font: 800 clamp(4.2rem, 10vw, 7rem)/.95 var(--display); letter-spacing: -.05em; color: var(--yolk); margin-bottom: 14px }
 sup { font-size: .36em; letter-spacing: 0; vertical-align: baseline; position: relative; top: -1.05em; margin-left: .1em; line-height: 0 }
+.also { margin-top: 36px; color: var(--muted); text-wrap: pretty }
+.also a:hover { color: var(--yolk) }
 .rows { border-top: 1px solid var(--line) }
 .row { display: flex; align-items: baseline; gap: 24px; padding-block: 18px; border-bottom: 1px solid var(--line); text-decoration: none }
 .row-main { flex: 1; min-width: 0; display: grid; gap: 4px }
 .row strong { font: 650 1.25rem/1.3 var(--display); text-wrap: pretty }
-.row:hover strong { color: var(--yolk) }
+a.row:hover strong { color: var(--yolk) }
 .row-main span, .row-side { color: var(--muted) }
 .row-side { flex: none; font-variant-numeric: tabular-nums }
 .place { flex: none; width: 5.2rem; font: 700 1.9rem/1 var(--display); letter-spacing: -.03em }
 .place sup { font-size: .5em; top: -.65em }
+.pts { font-size: 1.6rem }
 .hot .place { color: var(--yolk) }
 .links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px }
 .links li { display: flex; align-items: baseline; gap: 12px; border-top: 1px solid var(--line); padding-block: 14px }

@@ -10,13 +10,12 @@
       <h1>{{ .Params.heading }}</h1>
       {{ .Content }}
     </div>
-    {{ if and $p.lastfmuser $p.lastfmkey }}
-    <a class="np" id="np" hidden href="https://www.last.fm/user/{{ $p.lastfmuser }}" data-user="{{ $p.lastfmuser }}" data-key="{{ $p.lastfmkey }}">
+    {{ $lb := $p.listenbrainzuser }}
+    {{ if or $lb (and $p.lastfmuser $p.lastfmkey) }}
+    <a class="np" id="np" hidden href="{{ if $lb }}https://listenbrainz.org/user/{{ $lb }}/{{ else }}https://www.last.fm/user/{{ $p.lastfmuser }}{{ end }}"{{ if $lb }} data-lb="{{ $lb }}"{{ else }} data-user="{{ $p.lastfmuser }}" data-key="{{ $p.lastfmkey }}"{{ end }}>
       <span class="np-art"><img alt="" width="64" height="64" hidden></span>
       <span class="np-text"><span class="np-state"><i class="bars" aria-hidden="true"><b></b><b></b><b></b></i><span></span></span><strong></strong><span class="np-artist"></span></span>
     </a>
-    {{ else if hugo.IsServer }}
-    <p class="np np-todo">last.fm goes here once lastfmuser and lastfmkey are set in hugo.toml (only you can see this note)</p>
     {{ end }}
   </div>
   <div class="lane"></div>
@@ -35,6 +34,7 @@
       <li><a href="{{ .url }}"><span class="big">{{ $pl }}<sup>{{ partial "ord.html" $pl }}</sup></span><strong>{{ .name }}</strong><span>of {{ .highlight_of | default .of }} {{ .highlight_note | default "teams" }}</span></a></li>
       {{- end }}
     </ol>
+    <p class="also">also 9th in the <a href="https://ctftime.org/event/3465">LUN4R CTF finals</a>, 10th in india at Kaspersky CTF, and 16,000 points in Terrier Cyber Quest.</p>
   </section>
   <section>
     <div class="sec-head"><h2>latest writing</h2><a href="{{ "blogs/" | relURL }}">all blogs</a></div>
@@ -47,4 +47,4 @@
 </main>
 {{ end }}
 {{ define "scripts" }}<script src="{{ "assets/js/nugget.js" | relURL }}?v=1" defer></script>
-<script src="{{ "assets/js/lastfm.js" | relURL }}?v=1" defer></script>{{ end }}
+<script src="{{ "assets/js/nowplaying.js" | relURL }}?v=1" defer></script>{{ end }}

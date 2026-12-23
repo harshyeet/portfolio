@@ -24,12 +24,14 @@ enableRobotsTXT = true
   team_name = 'H3ap'
   team_url = 'https://ctftime.org/team/444694'
 
-  # now playing widget. needs both; hidden on the live site until they're set.
-  # get a key at https://www.last.fm/api/account/create
-  # the key ends up in the page source, which is fine: it can only read public
+  # now playing widget. stays hidden until one of these returns a song.
+  # listenbrainz: free, no key, just the username. used first if set.
+  listenbrainzuser = ''
+  # last.fm: since dec 2026 reading needs the key's owner to have last.fm pro.
+  # the key is visible in the page source, which is fine: it only reads public
   # data. never put the "shared secret" here.
-  lastfmuser = ''
-  lastfmkey = ''
+  lastfmuser = 'notharshyeet'
+  lastfmkey = '4f70e1220e9599645b559908ef9f5cfb'
 
   [[params.links]]
     name = 'github'
