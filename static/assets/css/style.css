@@ -100,9 +100,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* last.fm */
 .np { display: inline-flex; align-items: center; gap: 16px; margin-top: 28px; max-width: 100%; text-decoration: none; line-height: 1.35 }
-.np-art { flex: none; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle, var(--orb) 0 14px, #2b1226 15px) }
+.np-art { flex: none; width: 64px; height: 64px; border-radius: 4px; overflow: hidden; background: radial-gradient(circle, var(--orb) 0 14px, #2b1226 15px) }
 .np-art img { display: block; width: 100%; height: 100%; object-fit: cover }
-.np.live .np-art { animation: spin 5s linear infinite }
 .np-text { display: grid; min-width: 0 }
 .np-text > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .np-text strong { font: 700 1.15rem/1.3 var(--display) }
@@ -113,7 +112,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .live .bars { display: flex }
 .bars b { width: 3px; height: 100%; background: currentColor; transform-origin: bottom; animation: bar .7s ease-in-out infinite alternate }
 .bars b:nth-child(2) { animation-delay: -.4s } .bars b:nth-child(3) { animation-delay: -.2s }
-@keyframes bar { from { transform: scaleY(.25) } } @keyframes spin { to { transform: rotate(1turn) } }
+@keyframes bar { from { transform: scaleY(.25) } }
 
 /* ground */
 .ground { padding-block: 32px 72px; flex: 1 0 auto }
