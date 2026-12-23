@@ -1,0 +1,17 @@
+{{- /* link preview image: draws the page's title and summary onto assets/og/base.png at build time.
+       text wraps to the width of blank.png, minus the 20px hugo keeps free on the right. */ -}}
+{{- $url := "assets/images/card.png" | absURL }}
+{{- if or .IsPage (and .IsSection .Title) }}
+  {{- $title := .Title | plainify | htmlUnescape }}
+  {{- $sum := .Params.summary | default .Description | plainify | htmlUnescape | truncate 105 "…" | htmlUnescape }}
+  {{- $n := strings.RuneCount $title }}
+  {{- $size := 96 }}
+  {{- if gt $n 100 }}{{ $size = 52 }}{{ else if gt $n 66 }}{{ $size = 58 }}{{ else if gt $n 40 }}{{ $size = 68 }}{{ else if gt $n 18 }}{{ $size = 82 }}{{ end }}
+  {{- $title = $title | truncate 125 "…" | htmlUnescape }}
+  {{- $blank := resources.Get "og/blank.png" }}
+  {{- $t := $blank | images.Filter (images.Text $title (dict "color" "#3a1030" "size" $size "linespacing" 4 "x" 0 "y" 0 "font" (resources.Get "og/title.ttf"))) }}
+  {{- $s := $blank | images.Filter (images.Text $sum (dict "color" "#fbfff4" "size" 36 "linespacing" 8 "x" 0 "y" 0 "font" (resources.Get "og/text.ttf"))) }}
+  {{- $img := resources.Get "og/base.png" | images.Filter (images.Overlay $t 72 116) (images.Overlay $s 72 514) }}
+  {{- $url = $img.Permalink }}
+{{- end }}
+{{- return $url }}
