@@ -1,0 +1,12 @@
+{{ define "main" }}
+<ul class="rows results">
+  {{- range sort .Site.Data.ctfs "date" "desc" }}
+  <li><a class="row{{ if le .place 10 }} hot{{ end }}" href="{{ .url }}">
+    <span class="place">{{ .place }}<sup>{{ partial "ord.html" .place }}</sup></span>
+    <span class="row-main"><strong>{{ .name }}</strong>{{ with .note }}<span>{{ . }}</span>{{ end }}</span>
+    <span class="row-side">of {{ .of }}, {{ time.Format "2 Jan" .date | lower }}</span>
+  </a></li>
+  {{- end }}
+</ul>
+<p class="back">placings are from <a href="{{ .Site.Params.team_url }}">{{ .Site.Params.team_name }} on ctftime</a>.</p>
+{{ end }}

@@ -1,12 +1,9 @@
 ---
 title: "Harshit :)"
-description: "oh."
-bio_title: "hello! I'm Harshit :)"
-bio_subtitle: "i like computers, breaking things, and figuring out why they broke."
+description: "i break things on purpose, mostly computers. ctfs, security research and writeups."
+heading: "hey, i'm harshit :)"
 ---
 
-i'm a curious person who tends to get interested in a little bit of everything. i'm into R&B, cooking and eating, TV shows, documentaries, and generally finding things that make me stop and think.
+i break things on purpose, mostly computers. i play ctfs with [H3ap](https://ctftime.org/team/444694), poke at apps until they hand over something they shouldn't, and write down how it happened.
 
-i got into programming and cybersecurity around 2020, mostly because i was curious about how things worked underneath the surface. that curiosity hasn't really gone away. these days, i'm still learning, experimenting, and trying to get better at understanding (and occasionally breaking) the things i find interesting.
-
-this site is basically a little corner of the internet where i write about what i'm learning, things i've built, stuff i've broken, and whatever else i find interesting along the way.
+got curious about how things work underneath around 2020 and never really came back up. away from the keyboard i'm cooking, eating, or three episodes deep into a documentary with some r&b queued up next.

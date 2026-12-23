@@ -1,4 +1,4 @@
 ---
 title: "blogs"
-description: "thoughts, writeups, and notes on security, software, and systems."
+description: "longer posts about things i found, built or broke."
 ---

@@ -1,0 +1,10 @@
+{{- $p := site.Params -}}
+<ul class="links">
+  {{- range $p.links }}
+  <li><span>{{ .name }}</span><a href="{{ .url }}" rel="me noopener">{{ .handle }}</a></li>
+  {{- end }}
+  {{- range slice $p.primary_email $p.secondary_email }}
+  <li><span>email</span><a href="mailto:{{ . }}">{{ . }}</a><button type="button" data-copy="{{ . }}" aria-label="copy {{ . }}">copy</button></li>
+  {{- end }}
+  <li class="pgp"><span>pgp</span><a href="{{ $p.pgp_key_path | relURL }}"><code>{{ $p.pgp_fingerprint }}</code></a><button type="button" data-copy-url="{{ $p.pgp_key_path | relURL }}" aria-label="copy pgp public key">copy key</button></li>
+</ul>

@@ -1,0 +1,2 @@
+{{- $n := . -}}{{- $t := mod $n 100 -}}{{- $o := mod $n 10 -}}
+{{- if and (ge $t 11) (le $t 13) }}th{{ else if eq $o 1 }}st{{ else if eq $o 2 }}nd{{ else if eq $o 3 }}rd{{ else }}th{{ end -}}

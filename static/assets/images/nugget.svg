@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="chick" viewBox="0 0 120 128" aria-hidden="true">
+  <g class="legs" fill="none" stroke="#E8702A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path class="leg leg-l" d="M47 106v14m-8 3 8-3 7 3"/>
+    <path class="leg leg-r" d="M73 106v14m-7 3 7-3 8 3"/>
+  </g>
+  <g class="bod">
+    <path fill="#F5B120" d="M56 20c-6-5-7-12-2-17 1 5 3 7 6 8 0-5 3-9 9-10-3 5-3 9-1 12 3-2 6-2 9 0-5 2-8 5-10 9Z"/>
+    <path fill="#FFCB3D" d="M60 15c25 0 36 18 39 41 3 26-9 55-39 55S18 82 21 56c3-23 14-41 39-41Z"/>
+    <path fill="#FFE39A" d="M60 68c17 0 25 11 25 22 0 13-10 21-25 21s-25-8-25-21c0-11 8-22 25-22Z"/>
+    <path class="wing wing-l" fill="#F5B120" d="M23 60c-11 6-16 18-13 29 9 1 17-5 20-14Z"/>
+    <path class="wing wing-r" fill="#F5B120" d="M97 60c11 6 16 18 13 29-9 1-17-5-20-14Z"/>
+    <g class="face">
+      <ellipse cx="35" cy="59" rx="6" ry="4" fill="#FF8E8E"/><ellipse cx="85" cy="59" rx="6" ry="4" fill="#FF8E8E"/>
+      <g class="eyes-open">
+        <circle cx="44" cy="47" r="6.5" fill="#2B1226"/><circle cx="76" cy="47" r="6.5" fill="#2B1226"/>
+        <g class="glint" fill="#fff"><circle cx="46" cy="45" r="2.3"/><circle cx="78" cy="45" r="2.3"/></g>
+      </g>
+            <path fill="#E8702A" d="M50 55q10-7 20 0-4 11-10 11T50 55Z"/><path fill="#C9541A" d="M50 55q10 5 20 0-10 9-20 0Z"/>
+    </g>
+      </g>
+</svg>

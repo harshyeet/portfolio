@@ -1,5 +1,6 @@
 baseURL = 'https://harshitc.me/'
 defaultContentLanguage = 'en'
+languageCode = 'en'
 title = 'Harshit :)'
 disableKinds = ['taxonomy', 'term']
 buildFuture = true
@@ -12,16 +13,40 @@ enableRobotsTXT = true
 
 [params]
   author = 'Harshit'
-  description = 'professional dumbass.'
-  logo_text = 'Harshit'
-  logo_dot = ':)'
+  description = 'i break things on purpose, mostly computers. ctfs, security research and writeups.'
   footer_text = 'brought to you by a lot of chicken'
-  github_url = 'https://github.com/harshyeet'
+
   primary_email = 'hershitt@proton.me'
   secondary_email = 'hershhitt@gmail.com'
-  twitter_handle = '@hershhitt'
-  twitter_url = 'https://x.com/hershhitt'
   pgp_key_path = 'pgp_key.txt.asc'
+  pgp_fingerprint = '384A 558D 2548 057C 6C58 258D 71C0 40F0 C2CD A34D'
+
+  team_name = 'H3ap'
+  team_url = 'https://ctftime.org/team/444694'
+
+  # now playing widget. needs both; hidden on the live site until they're set.
+  # get a key at https://www.last.fm/api/account/create
+  # the key ends up in the page source, which is fine: it can only read public
+  # data. never put the "shared secret" here.
+  lastfmuser = ''
+  lastfmkey = ''
+
+  [[params.links]]
+    name = 'github'
+    handle = 'harshyeet'
+    url = 'https://github.com/harshyeet'
+  [[params.links]]
+    name = 'tryhackme'
+    handle = 'hershitt'
+    url = 'https://tryhackme.com/p/hershitt'
+  [[params.links]]
+    name = 'ctftime'
+    handle = 'my profile'
+    url = 'https://ctftime.org/user/268741'
+  [[params.links]]
+    name = 'x'
+    handle = '@hershhitt'
+    url = 'https://x.com/hershhitt'
 
 [markup]
   [markup.goldmark]
@@ -31,4 +56,4 @@ enableRobotsTXT = true
     guessSyntax = true
     lineNos = false
     noClasses = true
-    style = 'monokai'
+    style = 'github-dark'

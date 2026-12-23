@@ -1,0 +1,67 @@
+# placings from https://ctftime.org/team/444694 ; "of" is the number of teams on the ctftime scoreboard
+- name: "BackdoorCTF 2026"
+  place: 89
+  of: 974
+  date: 2026-12-19
+  url: https://ctftime.org/event/3472
+- name: "niteCTF 2026"
+  place: 152
+  of: 1339
+  date: 2026-12-11
+  url: https://ctftime.org/event/3367
+- name: "L3m0n CTF 2026 Quals"
+  place: 49
+  of: 544
+  date: 2026-11-28
+  url: https://ctftime.org/event/3485
+- name: "cruXipher 2026"
+  place: 3
+  of: 389
+  date: 2026-10-23
+  url: https://ctftime.org/event/3369
+  note: "BITS Hyderabad, ATMoS '26"
+  highlight: 2
+- name: "Securinets CTF 2026 Quals"
+  place: 256
+  of: 321
+  date: 2026-10-17
+  url: https://ctftime.org/event/3364
+- name: "LUN4R CTF 2026 Finals"
+  place: 9
+  of: 14
+  date: 2026-10-03
+  url: https://ctftime.org/event/3465
+  note: "finalists only"
+  highlight_note: "finalists"
+  highlight: 4
+- name: "H7CTF 2026 Quals"
+  place: 58
+  of: 722
+  date: 2026-09-26
+  url: https://ctftime.org/event/3093
+- name: "LUN4R CTF 2026 Quals"
+  place: 2
+  of: 325
+  date: 2026-09-20
+  url: https://ctftime.org/event/3435
+  highlight: 1
+- name: "PwnSec CTF 2026"
+  place: 40
+  of: 521
+  date: 2026-09-12
+  url: https://ctftime.org/event/3159
+  note: "6th of 237 on the human leaderboard"
+  highlight_place: 6
+  highlight_of: 237
+  highlight_note: "on the human leaderboard"
+  highlight: 3
+- name: "TFC CTF 2026"
+  place: 172
+  of: 504
+  date: 2026-09-05
+  url: https://ctftime.org/event/3344
+- name: "z0d1ak CTF 2026 Quals"
+  place: 75
+  of: 420
+  date: 2026-08-21
+  url: https://ctftime.org/event/3370

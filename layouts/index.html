@@ -1,33 +1,50 @@
-{{ define "main" }}
-<div class="home-grid">
-  <!-- Left Column: Bio & Intro -->
-  <section class="bio-section">
-    <h1 class="bio-title">{{ .Params.bio_title | default "hello! I'm Harshit :)" }}</h1>
-    <div class="bio-subtitle">{{ .Params.bio_subtitle | default "computer nerd and cybersec enthusiast" }}</div>
-    <div class="bio-text">
+{{ define "body" }}
+{{- $p := .Site.Params }}
+<div class="sky sky-home" id="scene">
+  {{ partial "header.html" . }}
+  <button class="orb" type="button" data-theme-toggle aria-label="switch between day and night" tabindex="-1"></button>
+  <svg class="cloud c1" viewBox="0 0 160 60" aria-hidden="true"><path d="M20 58a19 19 0 0 1 3-38 32 32 0 0 1 60-7 24 24 0 0 1 36 13 16 16 0 0 1 21 32Z"/></svg>
+  <svg class="cloud c2" viewBox="0 0 160 60" aria-hidden="true"><path d="M20 58a19 19 0 0 1 3-38 32 32 0 0 1 60-7 24 24 0 0 1 36 13 16 16 0 0 1 21 32Z"/></svg>
+  <div class="wrap hero">
+    <div class="intro">
+      <h1>{{ .Params.heading }}</h1>
       {{ .Content }}
     </div>
-  </section>
-
-  <!-- Right Column: Recent Posts Widget -->
-  <aside class="recent-posts-card">
-    <div class="card-title">
-      <span>recent posts</span>
-      <a href="{{ "blogs/" | relURL }}">view all &rarr;</a>
-    </div>
-    <ul class="post-mini-list" id="recent-posts-list">
-      {{ $blogs := (where .Site.RegularPages "Section" "blogs").ByDate.Reverse }}
-      {{ if gt (len $blogs) 0 }}
-        {{ range first 3 $blogs }}
-        <li class="post-mini-item">
-          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          <span class="post-mini-date">{{ .Date.Format "2006-01-02" }}</span>
-        </li>
-        {{ end }}
-      {{ else }}
-        <li class="post-mini-item">no posts found</li>
-      {{ end }}
-    </ul>
-  </aside>
+    {{ if and $p.lastfmuser $p.lastfmkey }}
+    <a class="np" id="np" hidden href="https://www.last.fm/user/{{ $p.lastfmuser }}" data-user="{{ $p.lastfmuser }}" data-key="{{ $p.lastfmkey }}">
+      <span class="np-art"><img alt="" width="64" height="64" hidden></span>
+      <span class="np-text"><span class="np-state"><i class="bars" aria-hidden="true"><b></b><b></b><b></b></i><span></span></span><strong></strong><span class="np-artist"></span></span>
+    </a>
+    {{ else if hugo.IsServer }}
+    <p class="np np-todo">last.fm goes here once lastfmuser and lastfmkey are set in hugo.toml (only you can see this note)</p>
+    {{ end }}
+  </div>
+  <div class="lane"></div>
+  {{ partial "hill.html" . }}
+  <div class="nugget" id="nugget">
+    <p class="bubble" role="status"></p>
+    <button type="button" aria-label="pet nugget the chick">{{ partial "nugget.html" . }}</button>
+  </div>
 </div>
+<main id="main" class="wrap ground home">
+  <section>
+    <div class="sec-head"><h2>best runs this year</h2><a href="{{ "achievements/" | relURL }}">all achievements</a></div>
+    <ol class="podium">
+      {{- range sort (where .Site.Data.ctfs "highlight" "ge" 1) "highlight" }}
+      {{- $pl := .highlight_place | default .place }}
+      <li><a href="{{ .url }}"><span class="big">{{ $pl }}<sup>{{ partial "ord.html" $pl }}</sup></span><strong>{{ .name }}</strong><span>of {{ .highlight_of | default .of }} {{ .highlight_note | default "teams" }}</span></a></li>
+      {{- end }}
+    </ol>
+  </section>
+  <section>
+    <div class="sec-head"><h2>latest writing</h2><a href="{{ "blogs/" | relURL }}">all blogs</a></div>
+    {{ partial "posts.html" (first 4 (where .Site.RegularPages "Section" "in" (slice "blogs" "writeups")).ByDate.Reverse) }}
+  </section>
+  <section>
+    <div class="sec-head"><h2>find me</h2></div>
+    {{ partial "links.html" . }}
+  </section>
+</main>
 {{ end }}
+{{ define "scripts" }}<script src="{{ "assets/js/nugget.js" | relURL }}?v=1" defer></script>
+<script src="{{ "assets/js/lastfm.js" | relURL }}?v=1" defer></script>{{ end }}

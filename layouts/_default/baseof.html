@@ -1,28 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
-
+<html lang="en">
 {{- partial "head.html" . -}}
-
 <body>
-  <!-- Canvas for dark mode animated gradient & cursor distortion -->
-  <canvas id="bg-canvas"></canvas>
-
-  <!-- Persistent Liquid Glass Header -->
-  {{- partial "header.html" . -}}
-
-  <!-- Main Content Container -->
-  <main class="main-container">
-    {{- block "main" . }}{{- end }}
-  </main>
-
-  <!-- Footer -->
+  <a class="skip" href="#main">skip to content</a>
+  {{- block "body" . }}
+  <div class="sky sky-small">
+    {{ partial "header.html" . }}
+    <div class="wrap page-head{{ if .IsPage }} post-head{{ end }}">
+      <h1>{{ .Title }}</h1>
+      {{ block "sub" . }}{{ with .Description }}<p>{{ . }}</p>{{ end }}{{ end }}
+    </div>
+    {{ partial "hill.html" . }}
+  </div>
+  <main id="main" class="wrap ground">{{ block "main" . }}{{ end }}</main>
+  {{ end -}}
   {{- partial "footer.html" . -}}
-
-  <!-- SVG Filter for Liquid Glass Switcher -->
-  {{- partial "switcher-filter.html" . -}}
-
-  <script src="{{ "assets/js/canvas-bg.js" | relURL }}"></script>
-  <script src="{{ "assets/js/main.js" | relURL }}"></script>
+  <script src="{{ "assets/js/site.js" | relURL }}?v=1" defer></script>
+  {{ block "scripts" . }}{{ end }}
 </body>
-
 </html>

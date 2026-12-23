@@ -1,3 +1,4 @@
-<footer class="footer">
-  {{ .Site.Params.footer_text | default "brought to you by a lot of chicken" }}
+<footer class="wrap foot">
+  <p>{{ .Site.Params.footer_text }}</p>
+  <p><a href="{{ "blogs/index.xml" | relURL }}">rss</a> <a href="https://github.com/harshyeet/portfolio">source</a></p>
 </footer>
