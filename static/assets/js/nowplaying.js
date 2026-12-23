@@ -23,8 +23,8 @@
       if (now) seenLive = Date.now();
       const m = l.track_metadata, map = m.mbid_mapping || {}, from = m.additional_info?.origin_url;
       return {
-        live: !!now, name: m.track_name, artist: m.artist_name, at: l.listened_at,
-        url: from?.startsWith('https://') ? from : map.recording_mbid && 'https://musicbrainz.org/recording/' + map.recording_mbid,
+        live: !!now, name: m.track_name, artist: m.artist_name, album: m.release_name, at: l.listened_at,
+        url: from?.startsWith('https://') && from,
         art: map.caa_id && `https://coverartarchive.org/release/${map.caa_release_mbid}/${map.caa_id}-250.jpg`,
       };
     },
@@ -38,6 +38,27 @@
         art: art && !art.includes('2a96cbd8b46e442fc41c2b86b821562f') && art, // that one is last.fm's grey star
       };
     },
+  };
+
+  // web scrobbler sends no cover or link, so look them up once per song
+  const plain = t => (t || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const found = new Map();
+  const fill = async t => {
+    const id = plain(t.name) + '|' + plain(t.artist);
+    if (!found.has(id)) found.set(id, Promise.allSettled([
+      get(`https://api.listenbrainz.org/1/user/${encodeURIComponent(lb)}/listens?count=100`),
+      get('https://itunes.apple.com/search?' + new URLSearchParams({ term: `${t.artist} ${t.name}`, entity: 'song', limit: 10 })),
+    ]).then(([mine, shop]) => {
+      const before = mine.value?.payload.listens.map(l => l.track_metadata)
+        .find(m => m.additional_info?.origin_url && plain(m.track_name) === plain(t.name) && plain(m.artist_name) === plain(t.artist));
+      const hits = (shop.value?.results || []).filter(x => plain(x.trackName) === plain(t.name) && plain(t.artist).includes(plain(x.artistName).split(' ')[0]));
+      const hit = hits.find(x => plain(x.collectionName) === plain(t.album)) || hits[0];
+      return { url: before?.additional_info.origin_url, art: hit?.artworkUrl100?.replace('100x100', '200x200') };
+    }));
+    const more = await found.get(id);
+    t.url ||= more.url || 'https://open.spotify.com/search/' + encodeURIComponent(`${t.artist} ${t.name}`);
+    t.art ||= more.art;
+    if (t === track) render();
   };
   const load = lb ? sources.listenbrainz : sources.lastfm;
 
@@ -58,8 +79,8 @@
     }
     title.textContent = track.name;
     artist.textContent = track.artist || '';
-    if (track.url?.startsWith('https://')) el.href = track.url;
-    if (!track.art?.startsWith('https://')) { img.hidden = true; img.removeAttribute('src'); }
+    if (track.url && track.url.startsWith('https://')) el.href = track.url;
+    if (!track.art || !track.art.startsWith('https://')) { img.hidden = true; img.removeAttribute('src'); }
     else if (img.src !== track.art) { img.src = track.art; img.hidden = false; }
     el.hidden = false;
     dispatchEvent(new CustomEvent('nowplaying', { detail: track.live }));
@@ -69,7 +90,15 @@
   const poll = async () => {
     clearTimeout(timer);
     if (document.hidden || stop) return;
-    try { track = await load() || track; } catch {}
+    try {
+      const next = await load();
+      if (next) {
+        // same song as last time: keep the cover and link we already found
+        if (track && next.name === track.name && next.artist === track.artist) { next.url ||= track.url; next.art ||= track.art; }
+        track = next;
+        if (lb && !(track.url && track.art)) fill(track).catch(() => {});
+      }
+    } catch {}
     if (track) render(); // on a failed poll this just refreshes "x minutes ago"
     clearTimeout(timer);
     if (!stop) timer = setTimeout(poll, 20000);
