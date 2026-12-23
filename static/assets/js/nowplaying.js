@@ -5,7 +5,7 @@
   if (!el) return;
   const { lb, user, key } = el.dataset;
   const state = el.querySelector('.np-state > span'), title = el.querySelector('strong'), artist = el.querySelector('.np-artist'), img = el.querySelector('img');
-  let track, timer, stop = false, seenLive = 0;
+  let track, timer, broken, stop = false, seenLive = 0;
 
   const get = async url => {
     const r = await fetch(url), body = await r.json();
@@ -58,6 +58,7 @@
     const more = await found.get(id);
     t.url ||= more.url || 'https://open.spotify.com/search/' + encodeURIComponent(`${t.artist} ${t.name}`);
     t.art ||= more.art;
+    t.looked = true;
     if (t === track) render();
   };
   const load = lb ? sources.listenbrainz : sources.lastfm;
@@ -80,12 +81,15 @@
     title.textContent = track.name;
     artist.textContent = track.artist || '';
     if (track.url && track.url.startsWith('https://')) el.href = track.url;
-    if (!track.art || !track.art.startsWith('https://')) { img.hidden = true; img.removeAttribute('src'); }
-    else if (img.src !== track.art) { img.src = track.art; img.hidden = false; }
+    const art = track.art && track.art.startsWith('https://') && track.art !== broken && track.art;
+    if (!art) { img.hidden = true; img.removeAttribute('src'); }
+    else if (img.getAttribute('src') !== art) { img.src = art; img.hidden = false; }
+    // no cover anywhere: show a cd instead, but not while we're still looking
+    el.classList.toggle('no-cover', !art && (!lb || !!track.looked || track.art === broken && !!broken));
     el.hidden = false;
     dispatchEvent(new CustomEvent('nowplaying', { detail: track.live }));
   };
-  img.addEventListener('error', () => { img.hidden = true; });
+  img.addEventListener('error', () => { broken = img.getAttribute('src'); render(); });
 
   const poll = async () => {
     clearTimeout(timer);
@@ -94,7 +98,7 @@
       const next = await load();
       if (next) {
         // same song as last time: keep the cover and link we already found
-        if (track && next.name === track.name && next.artist === track.artist) { next.url ||= track.url; next.art ||= track.art; }
+        if (track && next.name === track.name && next.artist === track.artist) { next.url ||= track.url; next.art ||= track.art; next.looked = track.looked; }
         track = next;
         if (lb && !(track.url && track.art)) fill(track).catch(() => {});
       }

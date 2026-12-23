@@ -49,6 +49,10 @@ enableRobotsTXT = true
     name = 'x'
     handle = '@hershhitt'
     url = 'https://x.com/hershhitt'
+  [[params.links]]
+    name = 'discord'
+    handle = 'nommnommnommnomm'
+    url = 'https://discord.com/users/1516023330019217409'
 
 [markup]
   [markup.goldmark]

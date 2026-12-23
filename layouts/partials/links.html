@@ -1,7 +1,8 @@
 {{- $p := site.Params -}}
 <ul class="links">
-  {{- range $p.links }}
-  <li><span>{{ .name }}</span><a href="{{ .url }}" rel="me noopener">{{ .handle }}</a></li>
+  {{- $n := len $p.links }}
+  {{- range $i, $_ := $p.links }}
+  <li{{ if and (eq (add $i 1) $n) (modBool (add $n 1) 2) }} class="wide"{{ end }}><span>{{ .name }}</span><a href="{{ .url }}" rel="me noopener">{{ .handle }}</a></li>
   {{- end }}
   {{- range slice $p.primary_email $p.secondary_email }}
   <li><span>email</span><a href="mailto:{{ . }}">{{ . }}</a><button type="button" data-copy="{{ . }}" aria-label="copy {{ . }}">copy</button></li>
