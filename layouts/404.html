@@ -1,16 +1,40 @@
 {{ define "body" }}
-<div class="sky sky-small">
+<main id="main" class="sky sky-lost">
   {{ partial "header.html" . }}
   <div class="wrap lost">
-    <button type="button" id="cat" aria-label="boop the cat"><img src="{{ "assets/images/cat.png" | relURL }}" alt="a very surprised cat" width="360" height="360"></button>
-    <div>
-      <h1>STOP!!!!</h1>
-      <p>did u type the wrong url yet ????????????</p>
-      <p>oh. u didn't??? okay... well there's no page here (404). twin, WE took a wrong turn.</p>
-      <p class="lost-links"><a href="{{ "/" | relURL }}">take me home</a> <a href="{{ "blogs/" | relURL }}">read the blogs instead</a></p>
+    <h1>nothing hatched here</h1>
+    <p>did u type the wrong url yet ???????????? oh. u didn't??? then it's on me.</p>
+    <p class="lost-links"><a href="{{ "/" | relURL }}">take me home</a> <a href="{{ "blogs/" | relURL }}">read the blogs</a></p>
+  </div>
+  <div class="big404">
+    <span aria-hidden="true">4</span>
+    <div class="egg" id="egg" data-cracks="0">
+      <p class="bubble" role="status"></p>
+      <button type="button" aria-label="tap the egg">
+        {{ partial "nugget.html" . }}
+        <svg class="shell" viewBox="0 0 200 250" aria-hidden="true">
+          <defs>
+            <clipPath id="egg-top"><path d="M-20-20H220V134L176 122 154 146 128 120 102 148 76 122 50 146 24 122-20 134Z"/></clipPath>
+            <clipPath id="egg-low"><path d="M-20 270H220V134L176 122 154 146 128 120 102 148 76 122 50 146 24 122-20 134Z"/></clipPath>
+          </defs>
+          <g class="shell-low"><g>
+            <path fill="#FFF4DE" d="M100 4c50 0 92 82 92 146 0 58-40 96-92 96S8 208 8 150C8 86 50 4 100 4Z"/>
+            <path fill="#F3DDB8" d="M192 150c0 58-40 96-92 96-36 0-66-18-81-48 60 34 140 12 160-98 8 17 13 34 13 50Z"/>
+            <g fill="#E3BF8C"><circle cx="58" cy="184" r="6"/><circle cx="104" cy="206" r="4"/><circle cx="136" cy="178" r="5"/></g>
+          </g></g>
+          <g class="shell-top"><g clip-path="url(#egg-top)">
+            <path fill="#FFF4DE" d="M100 4c50 0 92 82 92 146 0 58-40 96-92 96S8 208 8 150C8 86 50 4 100 4Z"/>
+            <path fill="#F3DDB8" d="M192 150c0 58-40 96-92 96-36 0-66-18-81-48 60 34 140 12 160-98 8 17 13 34 13 50Z"/>
+            <g fill="#E3BF8C"><circle cx="80" cy="62" r="5"/><circle cx="122" cy="88" r="6"/><circle cx="52" cy="104" r="4"/></g>
+          </g></g>
+          <g class="cracks" fill="none" stroke="#7A4A2B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+            <path class="k1" d="M76 122 102 148 128 120"/><path class="k2" d="M24 122 50 146 76 122M128 120 154 146 176 122M102 148 94 170"/>
+          </g>
+        </svg>
+      </button>
     </div>
+    <span aria-hidden="true">4</span>
   </div>
   {{ partial "hill.html" . }}
-</div>
-<main id="main" class="ground"></main>
+</main>
 {{ end }}

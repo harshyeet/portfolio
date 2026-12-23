@@ -171,12 +171,27 @@ code, pre { font-family: var(--mono) }
 .prose th, .prose td { text-align: left; vertical-align: top; padding: 10px 18px 10px 0; border-bottom: 1px solid var(--paper-line); min-width: 7.5rem }
 
 /* 404 */
-.lost { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: center; padding-block: 40px 32px }
-.lost img { display: block; width: 100%; height: auto; border-radius: 50%; border: 8px solid var(--orb) }
-.lost button:active img { transform: scale(.94, 1.04) }
-.lost h1 { font-size: clamp(3.4rem, 10vw, 7rem); font-weight: 800; letter-spacing: -.04em }
-.lost p { font-size: 1.15rem; margin-top: 14px; max-width: 44ch }
+.sky-lost { --h: 150px; flex: 1 0 auto; display: flex; flex-direction: column }
+.lost { padding-block: clamp(16px, 4vh, 44px) 40px }
+.lost h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); font-weight: 750; letter-spacing: -.025em }
+.lost p { font-size: 1.125rem; margin-top: 14px }
 .lost-links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600 }
+.big404 { margin: auto auto calc(var(--h) * -.55); display: flex; align-items: flex-end; gap: .05em; font: 800 min(42vw, 46svh, 30rem)/.72 var(--display) }
+.sky-lost .hill { position: relative; z-index: 1; height: var(--h); pointer-events: none }
+.egg { position: relative; width: .62em; margin-bottom: calc(var(--h) * .2) }
+.egg button { display: block; position: relative; width: 100%; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+.egg .shell { display: block; width: 100%; overflow: visible; position: relative; transform-origin: 50% 95%; animation: wobble 4s ease-in-out infinite }
+.egg .chick { position: absolute; left: 13%; width: 74%; bottom: 14%; visibility: hidden; transform: translateY(18%) }
+.egg .bubble { font: 400 .9375rem/1.35 var(--body); z-index: 2 }
+.k1, .k2 { visibility: hidden }
+[data-cracks="1"] .k1, [data-cracks="2"] .k1, [data-cracks="2"] .k2 { visibility: visible }
+.egg.knock .shell { animation: knock .35s }
+[data-cracks="3"] .shell { animation: none }
+[data-cracks="3"] .shell-low { clip-path: url(#egg-low) }
+[data-cracks="3"] .chick { visibility: visible; transform: none; transition: transform .45s cubic-bezier(.2, 1.4, .4, 1) }
+[data-cracks="3"] .shell-top { transform: translate(120px, -170px) rotate(50deg); opacity: 0; transition: transform .6s ease-out, opacity .25s .35s }
+@keyframes wobble { 0%, 78%, 100% { transform: none } 83%, 93% { transform: rotate(-5deg) } 88% { transform: rotate(5deg) } }
+@keyframes knock { 25% { transform: rotate(-9deg) } 60% { transform: rotate(8deg) } }
 
 @media (max-width: 760px) {
   .wrap { padding-inline: 20px }
@@ -195,6 +210,7 @@ code, pre { font-family: var(--mono) }
   .post { flex-direction: column; gap: 6px }
   .results .row { flex-wrap: wrap; gap: 4px 12px } .results .row-side { width: 100%; padding-left: calc(4.4rem + 12px) } .place { width: 4.4rem; font-size: 1.6rem }
   .paper { margin-inline: -8px; width: calc(100% + 16px) }
-  .lost { grid-template-columns: 1fr; gap: 24px } .lost button { width: 200px }
+  .sky-lost { --h: 96px }
 }
+@media (max-width: 359px) { .nav nav { gap: 6px; font-size: .9375rem } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }

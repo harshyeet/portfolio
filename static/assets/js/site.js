@@ -23,20 +23,21 @@
     });
   }
 
-  // 404 cat goes boing
-  const cat = document.getElementById('cat');
-  let ctx;
-  cat?.addEventListener('click', () => {
-    try {
-      ctx ??= new AudioContext();
-      const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime, f = 220 + Math.random() * 300;
-      o.frequency.setValueAtTime(f, t);
-      o.frequency.exponentialRampToValueAtTime(f * 2.2, t + .18);
-      o.frequency.exponentialRampToValueAtTime(f * .7, t + .35);
-      g.gain.setValueAtTime(.25, t);
-      g.gain.exponentialRampToValueAtTime(.01, t + .35);
-      o.connect(g).connect(ctx.destination);
-      o.start(); o.stop(t + .36);
-    } catch {}
+  // 404: three taps to hatch nugget
+  const egg = document.getElementById('egg');
+  if (!egg) return;
+  const btn = egg.querySelector('button'), bubble = egg.querySelector('.bubble');
+  const lines = ['crk.', 'one more...', 'oh. hi. this is not my hill.', 'the page? i thought YOU had it.', "home's that way. ↖", 'peep.'];
+  let taps = 0, hush;
+  btn.addEventListener('click', () => {
+    const hatched = taps > 2, cls = hatched ? 'hop' : 'knock';
+    bubble.textContent = lines[hatched ? 3 + (taps - 3) % 3 : taps];
+    taps++;
+    egg.dataset.cracks = Math.min(3, taps);
+    if (taps === 3) btn.setAttribute('aria-label', 'pet nugget the chick');
+    egg.classList.remove(cls); void egg.offsetWidth; egg.classList.add(cls);
+    setTimeout(() => egg.classList.remove(cls), 500);
+    bubble.classList.add('on');
+    clearTimeout(hush); hush = setTimeout(() => bubble.classList.remove('on'), 3000);
   });
 })();
