@@ -31,10 +31,10 @@
     <ol class="podium">
       {{- range sort (where .Site.Data.ctfs "highlight" "ge" 1) "highlight" }}
       {{- $pl := .highlight_place | default .place }}
-      <li><a href="{{ .url }}"><span class="big">{{ $pl }}<sup>{{ partial "ord.html" $pl }}</sup></span><strong>{{ .name }}</strong><span>of {{ .highlight_of | default .of }} {{ .highlight_note | default "teams" }}</span></a></li>
+      <li><a href="{{ .url }}" target="_blank" rel="noopener"><span class="big">{{ $pl }}<sup>{{ partial "ord.html" $pl }}</sup></span><strong>{{ .name }}</strong><span>of {{ .highlight_of | default .of }} {{ .highlight_note | default "teams" }}</span></a></li>
       {{- end }}
     </ol>
-    <p class="also">also 9th in the <a href="https://ctftime.org/event/3465">LUN4R CTF finals</a>, 10th in india at Kaspersky CTF, and 16,000 points in Terrier Cyber Quest.</p>
+    <p class="also">also 9th in the <a href="https://ctftime.org/event/3465" target="_blank" rel="noopener">LUN4R CTF finals</a>, 10th in india at Kaspersky CTF, and 16,000 points in Terrier Cyber Quest.</p>
   </section>
   <section>
     <div class="sec-head"><h2>latest writing</h2><a href="{{ "blogs/" | relURL }}">all blogs</a></div>

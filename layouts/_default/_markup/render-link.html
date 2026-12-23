@@ -1,0 +1,5 @@
+{{- /* markdown links: other sites open in a new tab */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $out := and $u.Host (ne $u.Host (urls.Parse site.BaseURL).Host) -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $out }} target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /* */ -}}

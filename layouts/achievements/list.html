@@ -2,12 +2,12 @@
 <ul class="rows results">
   {{- range sort .Site.Data.ctfs "date" "desc" }}
   {{- $hot := or .hot .points (le (.place | default 999) 10) }}
-  <li>{{ if .url }}<a href="{{ .url }}" class="row{{ if $hot }} hot{{ end }}">{{ else }}<div class="row{{ if $hot }} hot{{ end }}">{{ end }}
+  <li>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener" class="row{{ if $hot }} hot{{ end }}">{{ else }}<div class="row{{ if $hot }} hot{{ end }}">{{ end }}
     {{ with .points }}<span class="place pts">{{ . }}</span>{{ else }}<span class="place">{{ .place }}<sup>{{ partial "ord.html" .place }}</sup></span>{{ end }}
     <span class="row-main"><strong>{{ .name }}</strong>{{ with .note }}<span>{{ . }}</span>{{ end }}</span>
     {{ if not .points }}<span class="row-side">of {{ .of }}, {{ time.Format "2 Jan" .date | lower }}</span>{{ end }}
   {{ if .url }}</a>{{ else }}</div>{{ end }}</li>
   {{- end }}
 </ul>
-<p class="back">most placings are from ctftime: <a href="https://ctftime.org/team/444694">H3ap</a> and <a href="https://ctftime.org/team/448950">Chad Regiment</a>.</p>
+<p class="back">most placings are from ctftime: <a href="https://ctftime.org/team/444694" target="_blank" rel="noopener">H3ap</a> and <a href="https://ctftime.org/team/448950" target="_blank" rel="noopener">Chad Regiment</a>.</p>
 {{ end }}
