@@ -5,7 +5,7 @@
   if (!el) return;
   const { lb, user, key } = el.dataset;
   const state = el.querySelector('.np-state > span'), title = el.querySelector('strong'), artist = el.querySelector('.np-artist'), img = el.querySelector('img');
-  let track, timer, stop = false;
+  let track, timer, stop = false, seenLive = 0;
 
   const get = async url => {
     const r = await fetch(url), body = await r.json();
@@ -16,13 +16,15 @@
   const sources = {
     async listenbrainz() {
       const base = `https://api.listenbrainz.org/1/user/${encodeURIComponent(lb)}/`;
-      const now = (await get(base + 'playing-now')).payload.listens[0];
-      const l = now || (await get(base + 'listens?count=1')).payload.listens[0];
-      if (!l) return;
-      const m = l.track_metadata, map = m.mbid_mapping || {};
+      // playing-now sometimes answers with a bot check page instead of json, so either call may fail alone
+      const [playing, recent] = await Promise.allSettled([get(base + 'playing-now'), get(base + 'listens?count=1')]);
+      const now = playing.value?.payload.listens[0], l = now || recent.value?.payload.listens[0];
+      if (!l || (!now && playing.reason && track?.live && Date.now() - seenLive < 3e5)) return; // one bad reply shouldn't stop the music
+      if (now) seenLive = Date.now();
+      const m = l.track_metadata, map = m.mbid_mapping || {}, from = m.additional_info?.origin_url;
       return {
         live: !!now, name: m.track_name, artist: m.artist_name, at: l.listened_at,
-        url: map.recording_mbid && 'https://musicbrainz.org/recording/' + map.recording_mbid,
+        url: from?.startsWith('https://') ? from : map.recording_mbid && 'https://musicbrainz.org/recording/' + map.recording_mbid,
         art: map.caa_id && `https://coverartarchive.org/release/${map.caa_release_mbid}/${map.caa_id}-250.jpg`,
       };
     },
@@ -70,7 +72,7 @@
     try { track = await load() || track; } catch {}
     if (track) render(); // on a failed poll this just refreshes "x minutes ago"
     clearTimeout(timer);
-    if (!stop) timer = setTimeout(poll, 15000);
+    if (!stop) timer = setTimeout(poll, 20000);
   };
   document.addEventListener('visibilitychange', poll);
   poll();

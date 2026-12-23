@@ -26,7 +26,7 @@ enableRobotsTXT = true
 
   # now playing widget. stays hidden until one of these returns a song.
   # listenbrainz: free, no key, just the username. used first if set.
-  listenbrainzuser = ''
+  listenbrainzuser = 'nomnomm'
   # last.fm: since dec 2026 reading needs the key's owner to have last.fm pro.
   # the key is visible in the page source, which is fine: it only reads public
   # data. never put the "shared secret" here.
