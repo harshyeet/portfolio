@@ -12,7 +12,7 @@
     </div>
     {{ $lb := $p.listenbrainzuser }}
     {{ if or $lb (and $p.lastfmuser $p.lastfmkey) }}
-    <a class="np" id="np" hidden href="{{ if $lb }}https://listenbrainz.org/user/{{ $lb }}/{{ else }}https://www.last.fm/user/{{ $p.lastfmuser }}{{ end }}"{{ if $lb }} data-lb="{{ $lb }}"{{ else }} data-user="{{ $p.lastfmuser }}" data-key="{{ $p.lastfmkey }}"{{ end }}>
+    <a class="np" id="np" hidden target="_blank" rel="noopener" href="{{ if $lb }}https://listenbrainz.org/user/{{ $lb }}/{{ else }}https://www.last.fm/user/{{ $p.lastfmuser }}{{ end }}"{{ if $lb }} data-lb="{{ $lb }}"{{ else }} data-user="{{ $p.lastfmuser }}" data-key="{{ $p.lastfmkey }}"{{ end }}>
       <span class="np-art"><img alt="" width="64" height="64" hidden></span>
       <span class="np-text"><span class="np-state"><i class="bars" aria-hidden="true"><b></b><b></b><b></b></i><span></span></span><strong></strong><span class="np-artist"></span></span>
     </a>
