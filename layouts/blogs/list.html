@@ -6,7 +6,6 @@
   <input type="search" name="q" placeholder="search blogs" aria-label="search blogs" autocomplete="off" spellcheck="false" enterkeyhint="search">
   {{- with $counts }}
   <button type="button" class="tags-btn" aria-expanded="false" aria-controls="tags-menu"><span>tags</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></button>
-  <div class="tags-break"></div>
   <div class="tags-menu" id="tags-menu" role="group" aria-label="tags" hidden>
     {{- range $tag, $n := . }}
     <label><input type="checkbox" name="tag" value="{{ $tag }}"><span>{{ $tag }}</span>{{ $n }}</label>

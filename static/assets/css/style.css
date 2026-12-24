@@ -3,7 +3,7 @@
 
 :root {
   --sky: #ffc9d6; --ink: #3a1030; --orb: #ff6b57; --cloud: #ffe3ea;
-  --hill-back: #57a86b; --ground: #1d5a3b; --text: #f3f9ec; --muted: #bcd8c4; --line: #3b7655;
+  --hill-back: #57a86b; --ground: #1d5a3b; --text: #f3f9ec; --muted: #bcd8c4; --line: #3b7655; --menu: #164a30;
   --yolk: #ffcb3d;
   --paper: #fbfdf7; --paper-text: #21352a; --paper-line: #d5e2d6; --paper-link: #b3203a; --paper-tint: #e9f2e6;
   --display: Bricolage, system-ui, sans-serif; --body: Onest, system-ui, sans-serif;
@@ -12,7 +12,7 @@
 }
 [data-theme=dark] {
   --sky: #262150; --ink: #ffe3ea; --orb: #ffe9b8; --cloud: #37306b;
-  --hill-back: #1f5a45; --ground: #0f2b20; --muted: #9dc0ab; --line: #28503d;
+  --hill-back: #1f5a45; --ground: #0f2b20; --muted: #9dc0ab; --line: #28503d; --menu: #1b4433;
   --paper: #153629; --paper-text: #e2eee2; --paper-line: #2c5542; --paper-link: #ffcb3d; --paper-tint: #1d4636;
   color-scheme: dark;
 }
@@ -142,23 +142,23 @@ a.row:hover strong { color: var(--yolk) }
 .place sup { font-size: .5em; top: -.65em }
 .pts { font-size: 1.6rem }
 .hot .place { color: var(--yolk) }
-.find { display: flex; flex-wrap: wrap; gap: 0 32px; margin-bottom: 36px }
-.find input[type=search], .tags-btn { height: 48px; padding: 0; border: 0; border-bottom: 1px solid var(--muted); border-radius: 0; font: inherit; color: var(--text); background: none }
+.find { position: relative; display: flex; gap: 32px; margin-bottom: 36px }
+.find input[type=search], .tags-btn { height: 48px; padding: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; font: inherit; color: var(--text); background: none }
 .find input[type=search] { flex: 1; min-width: 0; -webkit-appearance: none; appearance: none }
 .find input[type=search]::placeholder { color: var(--muted); opacity: 1 }
 .tags-btn { flex: none; max-width: 50%; display: flex; align-items: center; gap: 10px }
 .tags-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .tags-btn svg { flex: none; width: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.tags-btn:hover { color: var(--yolk) }
 .tags-btn[aria-expanded=true] svg { transform: rotate(180deg) }
-.tags-btn:hover, .tags-btn[aria-expanded=true] { border-color: var(--yolk) }
+.find input[type=search]:hover, .tags-btn:hover, .tags-btn[aria-expanded=true] { border-color: var(--yolk) }
 .find input[type=search]:focus, .tags-btn:focus-visible { outline: 0; border-color: var(--yolk); box-shadow: 0 2px 0 var(--yolk) }
-.tags-menu { flex: 0 1 auto; margin-left: auto; max-width: 100%; max-height: 340px; overflow-y: auto; padding-top: 12px }
+.tags-menu { position: absolute; z-index: 5; top: calc(100% + 10px); right: 0; min-width: 230px; max-width: 100%; max-height: 340px; overflow-y: auto; padding: 10px 20px; border-radius: 10px; background: var(--menu); box-shadow: 0 10px 28px #0003 }
 .tags-menu label { position: relative; display: flex; justify-content: space-between; gap: 28px; padding-block: 8px; cursor: pointer; color: var(--muted) }
 .tags-menu input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer }
 .tags-menu label span { color: var(--text); min-width: 0; overflow-wrap: anywhere }
 .tags-menu label:hover span, .tags-menu :focus-visible + span { color: var(--yolk) }
 .tags-menu :checked + span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .4em }
-.tags-break { flex-basis: 100%; height: 0 }
 .none button { text-decoration: underline; text-underline-offset: .2em } .none button:hover { color: var(--yolk) }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 .links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px }
