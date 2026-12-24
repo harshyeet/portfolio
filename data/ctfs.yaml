@@ -1,7 +1,7 @@
 # placings from https://ctftime.org/team/444694, /team/448950 (watchlist)
 # and /team/389645 (foobar).
-# kaspersky and terrier are not on ctftime.
-# "of" is the number of teams on the ctftime scoreboard
+# kaspersky, terrier and rift are not on ctftime. sudocrypt is, but its place here is the author's.
+# "of" is the number of teams on the ctftime scoreboard; leave it out if unknown
 - name: "BackdoorCTF 2026"
   place: 89
   of: 974
@@ -18,6 +18,14 @@
   of: 544
   date: 2026-11-28
   url: https://ctftime.org/event/3485
+- name: "RIFT CTF 2026"
+  place: 9
+  date: 2026-10-31
+  note: "GeekHaven, IIIT Allahabad"
+- name: "Sudocrypt v16.0"
+  place: 17
+  date: 2026-10-27
+  note: "Exun Clan, DPS RK Puram"
 - name: "cruXipher 2026"
   place: 3
   of: 389
@@ -83,7 +91,7 @@
   highlight: 5
 - name: "Terrier Cyber Quest 2026"
   points: "16k"
-  date: 2026-09-10 # only used for ordering
+  date: 2026-09-10
   note: "16,000 points in the Territorial Army's national cyber challenge"
 - name: "Kaspersky CTF 2026"
   place: 124

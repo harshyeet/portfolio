@@ -1,11 +1,14 @@
 {{ define "main" }}
+{{- /* best place first, newest first on ties; results without a place go last */ -}}
+{{- $all := sort .Site.Data.ctfs "date" "desc" }}
+{{- $ranked := sort (where $all "place" "ge" 1) "place" }}
 <ul class="rows results">
-  {{- range sort .Site.Data.ctfs "date" "desc" }}
+  {{- range $ranked | append (where $all "place" nil) }}
   {{- $hot := or .hot .points (le (.place | default 999) 10) }}
   <li>{{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener" class="row{{ if $hot }} hot{{ end }}">{{ else }}<div class="row{{ if $hot }} hot{{ end }}">{{ end }}
     {{ with .points }}<span class="place pts">{{ . }}</span>{{ else }}<span class="place">{{ .place }}<sup>{{ partial "ord.html" .place }}</sup></span>{{ end }}
     <span class="row-main"><strong>{{ .name }}</strong>{{ with .note }}<span>{{ . }}</span>{{ end }}</span>
-    {{ if not .points }}<span class="row-side">of {{ .of }}, {{ time.Format "2 Jan" .date | lower }}</span>{{ end }}
+    {{ if not .points }}<span class="row-side">{{ with .of }}of {{ . }}, {{ end }}{{ time.Format "2 Jan" .date | lower }}</span>{{ end }}
   {{ if .url }}</a>{{ else }}</div>{{ end }}</li>
   {{- end }}
 </ul>
