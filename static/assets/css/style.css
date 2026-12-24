@@ -142,22 +142,23 @@ a.row:hover strong { color: var(--yolk) }
 .place sup { font-size: .5em; top: -.65em }
 .pts { font-size: 1.6rem }
 .hot .place { color: var(--yolk) }
-.find { position: relative; display: flex; gap: 12px; margin-bottom: 28px }
-.find input[type=search], .tags-btn { height: 50px; border: 1px solid var(--muted); border-radius: 8px; padding-inline: 16px; font: inherit; color: var(--text); background: none }
+.find { display: flex; flex-wrap: wrap; gap: 0 32px; margin-bottom: 36px }
+.find input[type=search], .tags-btn { height: 48px; padding: 0; border: 0; border-bottom: 1px solid var(--muted); border-radius: 0; font: inherit; color: var(--text); background: none }
 .find input[type=search] { flex: 1; min-width: 0; -webkit-appearance: none; appearance: none }
 .find input[type=search]::placeholder { color: var(--muted); opacity: 1 }
-.find input[type=search]:focus-visible, .tags-btn:focus-visible { outline-offset: 0; border-radius: 8px }
 .tags-btn { flex: none; max-width: 50%; display: flex; align-items: center; gap: 10px }
 .tags-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .tags-btn svg { flex: none; width: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
-.tags-btn:hover, .tags-btn[aria-expanded=true] { border-color: var(--yolk) }
 .tags-btn[aria-expanded=true] svg { transform: rotate(180deg) }
-.tags-menu { position: absolute; z-index: 5; top: calc(100% + 8px); right: 0; width: 280px; max-width: 100%; max-height: 340px; overflow-y: auto; margin: 0; padding: 8px; border: 1px solid var(--paper-line); border-radius: 10px; background: var(--paper); color: var(--paper-text) }
-.tags-menu label { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 6px; cursor: pointer }
-.tags-menu label:hover { background: var(--paper-tint) }
-.tags-menu input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--hill-back) }
-.tags-menu :focus-visible { outline-color: var(--paper-link); outline-offset: 2px }
-.tags-menu label span { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.tags-btn:hover, .tags-btn[aria-expanded=true] { border-color: var(--yolk) }
+.find input[type=search]:focus, .tags-btn:focus-visible { outline: 0; border-color: var(--yolk); box-shadow: 0 2px 0 var(--yolk) }
+.tags-menu { flex: 0 1 auto; margin-left: auto; max-width: 100%; max-height: 340px; overflow-y: auto; padding-top: 12px }
+.tags-menu label { position: relative; display: flex; justify-content: space-between; gap: 28px; padding-block: 8px; cursor: pointer; color: var(--muted) }
+.tags-menu input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer }
+.tags-menu label span { color: var(--text); min-width: 0; overflow-wrap: anywhere }
+.tags-menu label:hover span, .tags-menu :focus-visible + span { color: var(--yolk) }
+.tags-menu :checked + span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .4em }
+.tags-break { flex-basis: 100%; height: 0 }
 .none button { text-decoration: underline; text-underline-offset: .2em } .none button:hover { color: var(--yolk) }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 .links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px }
@@ -229,6 +230,7 @@ code, pre { font-family: var(--mono) }
   .podium { grid-template-columns: 1fr 1fr; gap: 32px 20px }
   .links { grid-template-columns: 1fr }
   .links li > span { width: 5rem }
+  .find { column-gap: 20px }
   .post { flex-direction: column; gap: 6px }
   .results .row { flex-wrap: wrap; gap: 4px 12px } .results .row-side { width: 100%; padding-left: calc(4.4rem + 12px) } .place { width: 4.4rem; font-size: 1.6rem }
   .paper { margin-inline: -8px; width: calc(100% + 16px) }
