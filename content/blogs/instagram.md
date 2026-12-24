@@ -3,6 +3,7 @@ title: "Vanishing Acts and Leaky Payloads: How Instagram Web Handed Over \"View 
 date: 2026-08-14
 draft: false
 summary: "Exposing Instagram's view-once mechanism."
+tags: ["web"]
 ---
 
 Instagram's "View Once" feature makes a pretty simple promise of **ephmerphality**. If you send a sensitive photo or video in a thread, the other person looks at it once, for it to disappear forever. No replays or  screenshotting without a heads-up to you. Opening it in a browser that doesn't support the secure viewer, greets you with:

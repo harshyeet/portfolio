@@ -1,0 +1,3 @@
+{{- $text := dict }}
+{{- range .Pages }}{{ $text = merge $text (dict .RelPermalink (.Plain | htmlUnescape)) }}{{ end }}
+{{- $text | jsonify -}}

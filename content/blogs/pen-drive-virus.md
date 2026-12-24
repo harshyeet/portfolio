@@ -3,6 +3,7 @@ title: "My mom's pen drive had a virus, and the virus had a virus"
 date: 2026-12-24
 draft: false
 summary: "A broken Arch update, a folder that wasn't a folder, and a 2009 virus still going around in 2026."
+tags: ["reverse engineering"]
 ---
 
 This started with me breaking my own laptop.

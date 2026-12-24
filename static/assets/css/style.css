@@ -142,6 +142,24 @@ a.row:hover strong { color: var(--yolk) }
 .place sup { font-size: .5em; top: -.65em }
 .pts { font-size: 1.6rem }
 .hot .place { color: var(--yolk) }
+.find { position: relative; display: flex; gap: 12px; margin-bottom: 28px }
+.find input[type=search], .tags-btn { height: 50px; border: 1px solid var(--muted); border-radius: 8px; padding-inline: 16px; font: inherit; color: var(--text); background: none }
+.find input[type=search] { flex: 1; min-width: 0; -webkit-appearance: none; appearance: none }
+.find input[type=search]::placeholder { color: var(--muted); opacity: 1 }
+.find input[type=search]:focus-visible, .tags-btn:focus-visible { outline-offset: 0; border-radius: 8px }
+.tags-btn { flex: none; max-width: 50%; display: flex; align-items: center; gap: 10px }
+.tags-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.tags-btn svg { flex: none; width: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.tags-btn:hover, .tags-btn[aria-expanded=true] { border-color: var(--yolk) }
+.tags-btn[aria-expanded=true] svg { transform: rotate(180deg) }
+.tags-menu { position: absolute; z-index: 5; top: calc(100% + 8px); right: 0; width: 280px; max-width: 100%; max-height: 340px; overflow-y: auto; margin: 0; padding: 8px; border: 1px solid var(--paper-line); border-radius: 10px; background: var(--paper); color: var(--paper-text) }
+.tags-menu label { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 6px; cursor: pointer }
+.tags-menu label:hover { background: var(--paper-tint) }
+.tags-menu input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--hill-back) }
+.tags-menu :focus-visible { outline-color: var(--paper-link); outline-offset: 2px }
+.tags-menu label span { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.none button { text-decoration: underline; text-underline-offset: .2em } .none button:hover { color: var(--yolk) }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 .links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px }
 .links li { display: flex; align-items: baseline; gap: 12px; border-top: 1px solid var(--line); padding-block: 14px }
 .links li > span { flex: none; width: 5.6rem; color: var(--muted) }

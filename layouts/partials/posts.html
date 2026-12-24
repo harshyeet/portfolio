@@ -1,8 +1,8 @@
 <ul class="rows">
   {{- range . }}
-  <li><a class="row post" href="{{ .RelPermalink }}">
+  <li{{ with .Params.tags }} data-tags="{{ lower (delimit . "|") }}"{{ end }}><a class="row post" href="{{ .RelPermalink }}">
     <span class="row-main"><strong>{{ .Title }}</strong>{{ with .Params.summary }}<span>{{ . }}</span>{{ end }}</span>
-    <span class="row-side">{{ with .Params.ctf }}{{ . }}, {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" | lower }}</time></span>
+    <span class="row-side">{{ with .Params.ctf }}{{ . }}, {{ end }}{{ range .Params.tags }}{{ lower . }}, {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" | lower }}</time></span>
   </a></li>
   {{- end }}
 </ul>

@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{- $counts := dict }}
+{{- range .Pages }}{{ range .Params.tags }}{{ $t := lower . }}{{ $counts = merge $counts (dict $t (add 1 (index $counts $t | default 0))) }}{{ end }}{{ end }}
+<noscript><style>.find { display: none }</style></noscript>
+<form class="find" id="find" role="search" data-index="{{ with .OutputFormats.Get "json" }}{{ .RelPermalink }}{{ end }}">
+  <input type="search" name="q" placeholder="search blogs" aria-label="search blogs" autocomplete="off" spellcheck="false" enterkeyhint="search">
+  {{- with $counts }}
+  <button type="button" class="tags-btn" aria-expanded="false" aria-controls="tags-menu"><span>tags</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg></button>
+  <div class="tags-menu" id="tags-menu" role="group" aria-label="tags" hidden>
+    {{- range $tag, $n := . }}
+    <label><input type="checkbox" name="tag" value="{{ $tag }}"><span>{{ $tag }}</span>{{ $n }}</label>
+    {{- end }}
+  </div>
+  {{- end }}
+</form>
+<p class="sr" id="found" role="status"></p>
+<div id="posts">{{ partial "posts.html" .Pages.ByDate.Reverse }}</div>
+<p class="none" id="none" hidden>no blogs match that. <button type="button">clear search</button></p>
+{{ end }}
+{{ define "scripts" }}<script src="{{ "assets/js/search.js" | relURL }}?v=1" defer></script>{{ end }}
