@@ -1,4 +1,5 @@
-# placings from https://ctftime.org/team/444694 and /team/448950 (watchlist).
+# placings from https://ctftime.org/team/444694, /team/448950 (watchlist)
+# and /team/389645 (foobar).
 # kaspersky and terrier are not on ctftime.
 # "of" is the number of teams on the ctftime scoreboard
 - name: "BackdoorCTF 2026"
@@ -23,6 +24,13 @@
   url: https://ctftime.org/event/3369
   note: "BITS Hyderabad, ATMoS '26"
   highlight: 2
+- name: "FooBar CTF 2026"
+  place: 4
+  of: 107
+  date: 2026-10-10
+  url: https://ctftime.org/event/3445
+  note: "with Team Pri5m"
+  highlight: 3
 - name: "Securinets CTF 2026 Quals"
   place: 256
   of: 321
@@ -54,7 +62,7 @@
   highlight_place: 6
   highlight_of: 237
   highlight_note: "on the human leaderboard"
-  highlight: 3
+  highlight: 4
 - name: "TFC CTF 2026"
   place: 172
   of: 504
@@ -71,7 +79,7 @@
   date: 2026-09-19
   url: https://ctftime.org/event/3326
   note: "with Chad Regiment"
-  highlight: 4
+  highlight: 5
 - name: "Terrier Cyber Quest 2026"
   points: "16k"
   date: 2026-09-10 # only used for ordering
