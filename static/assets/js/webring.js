@@ -12,11 +12,11 @@
     if (typeof MEMBERS === 'undefined' || !MEMBERS.length) return;
     for (const a of ring.querySelectorAll('[data-ring]')) a.href = `${hub}go.html?from=${me}&to=${a.dataset.ring}`;
 
-    const links = MEMBERS.map(m => {
+    const links = MEMBERS.filter(m => m.domain !== me).map(m => {
       const a = document.createElement('a'), img = new Image(88, 31);
       a.href = `https://${m.domain}/`;
       a.title = img.alt = m.name;
-      if (m.domain !== me) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.target = '_blank'; a.rel = 'noopener';
       img.src = `${hub}badges/${m.badge}`;
       a.append(img);
       return a;

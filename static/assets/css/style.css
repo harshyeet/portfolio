@@ -177,7 +177,7 @@ code, pre { font-family: var(--mono) }
 .ring > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px 24px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted) }
 .ring nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 4px }
 .ring nav a:hover { color: var(--yolk) }
-.ring-badges { display: grid; grid-template-columns: repeat(4, minmax(0, 88px)); gap: 8px; align-content: start }
+.ring-badges { display: grid; grid-template-columns: repeat(3, minmax(0, 88px)); gap: 8px; align-content: start }
 /* 88x31 pixel art; the clip trims the baked-in gray border */
 .ring-badges img { display: block; width: 100%; height: auto; image-rendering: pixelated; clip-path: inset(1px) }
 .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-block: 28px 36px; color: var(--muted) }

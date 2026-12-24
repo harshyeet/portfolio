@@ -1,4 +1,5 @@
 # copy of members.js from the h3ap webring, in ring order.
+# harshitc.me has to stay listed: previous/next are worked out from it. its own badge is not shown.
 # used until https://webring.h3ap0verflow.xyz answers; then its own list takes over (webring.js).
 - { name: aaadarsh1337, domain: aaadarsh1337.xyz, badge: aadarsh.png }
 - { name: lightningf4st, domain: lightningf4st.xyz, badge: lightningf4st.png }

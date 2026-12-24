@@ -12,8 +12,8 @@
       </nav>
     </div>
     <div class="ring-badges">
-      {{- range $ring }}
-      <a href="https://{{ .domain }}/" title="{{ .name }}"{{ if ne .domain $me }} target="_blank" rel="noopener"{{ end }}><img src="{{ printf "assets/images/webring/%s" .badge | relURL }}" alt="{{ .name }}" width="88" height="31"></a>
+      {{- range where $ring "domain" "ne" $me }}
+      <a href="https://{{ .domain }}/" title="{{ .name }}" target="_blank" rel="noopener"><img src="{{ printf "assets/images/webring/%s" .badge | relURL }}" alt="{{ .name }}" width="88" height="31"></a>
       {{- end }}
     </div>
   </div>
