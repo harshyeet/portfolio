@@ -1,0 +1,20 @@
+{{- $ring := .Site.Data.webring }}{{ $me := "harshitc.me" }}{{ $n := len $ring }}
+{{- $at := 0 }}{{ range $i, $m := $ring }}{{ if eq $m.domain $me }}{{ $at = $i }}{{ end }}{{ end }}
+{{- $prev := index $ring (mod (add $at (sub $n 1)) $n) }}{{ $next := index $ring (mod (add $at 1) $n) }}
+<section class="wrap ring" aria-label="the h3ap webring" data-me="{{ $me }}">
+  <div>
+    <div>
+      <p>cool people &amp; cool stuff</p>
+      <nav aria-label="webring">
+        <a data-ring="prev" href="https://{{ $prev.domain }}/" target="_blank" rel="noopener">← previous</a>
+        <a href="https://webring.h3ap0verflow.xyz/" target="_blank" rel="noopener">the h3ap webring</a>
+        <a data-ring="next" href="https://{{ $next.domain }}/" target="_blank" rel="noopener">next →</a>
+      </nav>
+    </div>
+    <div class="ring-badges">
+      {{- range $ring }}
+      <a href="https://{{ .domain }}/" title="{{ .name }}"{{ if ne .domain $me }} target="_blank" rel="noopener"{{ end }}><img src="{{ printf "assets/images/webring/%s" .badge | relURL }}" alt="{{ .name }}" width="88" height="31"></a>
+      {{- end }}
+    </div>
+  </div>
+</section>

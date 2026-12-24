@@ -174,6 +174,12 @@ code, pre { font-family: var(--mono) }
 .back { margin-top: 32px; color: var(--muted) }
 .empty { display: flex; align-items: center; gap: 28px; padding-block: 32px; font-size: 1.125rem }
 .empty .chick { width: 110px; flex: none }
+.ring > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px 24px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted) }
+.ring nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 4px }
+.ring nav a:hover { color: var(--yolk) }
+.ring-badges { display: grid; grid-template-columns: repeat(4, minmax(0, 88px)); gap: 8px; align-content: start }
+/* 88x31 pixel art; the clip trims the baked-in gray border */
+.ring-badges img { display: block; width: 100%; height: auto; image-rendering: pixelated; clip-path: inset(1px) }
 .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-block: 28px 36px; color: var(--muted) }
 .foot a { margin-left: 16px } .foot a:first-child { margin-left: 0 }
 
@@ -236,5 +242,7 @@ code, pre { font-family: var(--mono) }
   .paper { margin-inline: -8px; width: calc(100% + 16px) }
   .sky-lost { --h: 96px }
 }
+/* badges shrink below 88px here, where hard pixels garble the names */
+@media (max-width: 430px) { .ring-badges img { image-rendering: auto } }
 @media (max-width: 359px) { .nav nav { gap: 6px; font-size: .9375rem } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
